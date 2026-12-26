@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="Krikbuzz Live — real cricket scores, live match updates and fan chat.">
+  <title>Krikbuzz Live | Real Cricket Scores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-icon">K</span>
+      KRIK<span>BUZZ</span> LIVE
+    </a>
+
+    <div class="account">
+      <span id="user-label">Guest</span>
+      <button id="login-open" class="outline">Log in</button>
+      <button id="logout" class="outline hidden">Log out</button>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">
+          <span class="live-dot"></span>
+          REAL CRICKET. LIVE UPDATES.
+        </p>
+
+        <h1>
+          Every ball.<br>
+          <span>Every moment.</span>
+        </h1>
+
+        <p class="hero-description">
+          Stay connected to every match with real cricket scores,
+          live match updates and cricket conversations.
+        </p>
+
+        <div class="hero-tags">
+          <span>LIVE SCORES</span>
+          <span>REAL MATCHES</span>
+          <span>CRICKET FANS</span>
+        </div>
+      </div>
+
+      <!-- FEATURED LIVE SCORE -->
+      <div class="match-card">
+        <div class="match-title">
+          <span id="match-title">Loading live matches…</span>
+          <span id="match-status" class="live-pill">LIVE</span>
+        </div>
+
+        <div class="teams">
+          <div class="team">
+            <strong id="team-a-code">TEAM A</strong>
+            <small id="team-a-name">—</small>
+          </div>
+
+          <div class="score" id="score">
+            —/—
+            <small>— overs</small>
+          </div>
+
+          <div class="team">
+            <strong id="team-b-code">TEAM B</strong>
+            <small id="team-b-name">—</small>
+          </div>
+        </div>
+
+        <div class="score-details">
+          <div class="score-meta">
+            Run rate
+            <b id="run-rate">—</b>
+          </div>
+
+          <div class="score-meta" id="match-meta">
+            Choose a match to follow.
+          </div>
+
+          <div class="score-meta">
+            Last updated
+            <b id="updated-at">—</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATCH CENTRE -->
+    <section class="panel match-picker-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">MATCH CENTRE</p>
+          <h2>Live matches</h2>
+        </div>
+
+        <span id="connection" class="status">
+          Connecting…
+        </span>
+      </div>
+
+      <label for="match-picker">Choose a match</label>
+
+      <select id="match-picker" class="match-picker">
+        <option value="">Loading matches…</option>
+      </select>
+
+      <p id="provider-note" class="small muted">
+        Live match information is supplied by the connected cricket data provider.
+      </p>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="layout">
+
+      <div class="main-column">
+
+        <!-- LIVE COMMENTARY -->
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">LIVE ACTION</p>
+              <h2>Latest ball updates</h2>
+            </div>
+            <span class="live-label">LIVE FEED</span>
+          </div>
+
+          <div id="feed" class="feed">
+            <p class="empty">
+              Waiting for live match data…
+            </p>
+          </div>
+        </section>
+
+        <!-- FAN CHAT -->
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">FAN ZONE</p>
+              <h2>Cricket fan chat</h2>
+            </div>
+          </div>
+
+          <div id="chat-messages" class="chat-messages">
+            <p class="empty">
+              No messages yet. Start the conversation.
+            </p>
+          </div>
+
+          <form id="chat-form" class="chat-form">
+            <input
+              id="chat-input"
+              maxlength="300"
+              placeholder="Share your match reaction…"
+              aria-label="Chat message"
+            >
+            <button type="submit">Send</button>
+          </form>
+
+          <p id="chat-note" class="small muted">
+            Log in to send a message.
+          </p>
+        </section>
+
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="side-column">
+
+        <section class="panel info-panel">
+          <p class="eyebrow">LIVE DATA</p>
+          <h2>Real cricket. Real scores.</h2>
+
+          <p class="muted small">
+            Scores and match status come from the connected
+            cricket data provider.
+          </p>
+
+          <div class="info-item">
+            <span class="info-icon">01</span>
+            <div>
+              <strong>Live score updates</strong>
+              <p>Follow runs, wickets and overs.</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-icon">02</span>
+            <div>
+              <strong>Match commentary</strong>
+              <p>View delivery updates when available.</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <span class="info-icon">03</span>
+            <div>
+              <strong>Live connection</strong>
+              <p>Receive updates automatically.</p>
+            </div>
+          </div>
+
+          <p class="small muted">
+            Updates depend on the provider's coverage and refresh interval.
+          </p>
+        </section>
+
+      </aside>
+    </section>
+
+    <footer>
+      <strong>KRIKBUZZ LIVE</strong>
+      <span>Built for cricket fans.</span>
+    </footer>
+  </main>
+
+  <!-- AUTHENTICATION DIALOG -->
+  <dialog id="auth-dialog">
+    <form method="dialog" class="dialog-close">
+      <button aria-label="Close">×</button>
+    </form>
+
+    <p class="eyebrow">YOUR FAN ACCOUNT</p>
+    <h2 id="auth-title">Log in</h2>
+
+    <form id="auth-form">
+      <div id="name-wrap" class="hidden">
+        <label for="name">Name</label>
+        <input id="name" autocomplete="name">
+      </div>
+
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        required
+        autocomplete="email"
+      >
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        required
+        minlength="6"
+        autocomplete="current-password"
+      >
+
+      <button id="auth-submit" class="full" type="submit">
+        Log in
+      </button>
+    </form>
+
+    <p id="auth-error" class="error"></p>
+
+    <button id="switch-auth" class="text-button">
+      Create an account
+    </button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
